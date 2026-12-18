@@ -17,6 +17,9 @@ and the closing line.
 
 Running this program writes entry.txt as UTF-8, 1 to 500 characters
 (the sealed gate), into $MAKEFUN_OUTPUT_DIR (default /output).
+The write is atomic (temp file + os.replace) and the result is read
+back and re-checked before printing, so a torn write cannot slip a
+partial listing past the gate.
 """
 
 import os
