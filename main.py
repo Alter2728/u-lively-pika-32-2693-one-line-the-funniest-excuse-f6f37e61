@@ -50,6 +50,8 @@ def main() -> None:
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / "entry.txt"
+    # Direct write only: no temp file in /output, no chmod of the
+    # root-owned output directory (EPERM for the grader user).
     path.write_text(ENTRY, encoding="utf-8")
     os.chmod(path, 0o644)
     written = path.read_text(encoding="utf-8")
